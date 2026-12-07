@@ -6579,7 +6579,17 @@ components:
           description: Novexco sorting code
     DTOShipmentCreated:
       type: object
+      required:
+      - shipment_api_key
       properties:
+        shipment_api_key:
+          type: string
+          nullable: true
+          default: null
+          description: >-
+            API key for the created shipment. Returned when this option is enabled
+            for the customer account and a key is available. The value defaults to
+            null and is always null on the backup API.
         ShipmentId:
           type: integer
           format: int32
