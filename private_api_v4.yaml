@@ -6579,7 +6579,28 @@ components:
           description: Novexco sorting code
     DTOShipmentCreated:
       type: object
+      required:
+      - tracking_url_fr
+      - tracking_url_en
       properties:
+        tracking_url_fr:
+          type: string
+          format: uri
+          nullable: true
+          default: null
+          description: >-
+            French authenticated tracking link for the created shipment. Both
+            links use the same shipment key and are provided when enabled for
+            the customer account and available. Otherwise both are null. A key
+            returned by the backup API is preserved after replay on the primary API.
+        tracking_url_en:
+          type: string
+          format: uri
+          nullable: true
+          default: null
+          description: >-
+            English authenticated tracking link for the same shipment. Uses the
+            same key as tracking_url_fr and is null under the same conditions.
         ShipmentId:
           type: integer
           format: int32
