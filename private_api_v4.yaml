@@ -6589,7 +6589,8 @@ components:
           description: >-
             API key for the created shipment. Returned when this option is enabled
             for the customer account and a key is available. The value defaults to
-            null and is always null on the backup API.
+            null. If the backup API returns a key, the same key is preserved when
+            the shipment is replayed on the primary API.
         ShipmentId:
           type: integer
           format: int32
