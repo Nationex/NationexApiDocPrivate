@@ -6580,17 +6580,19 @@ components:
     DTOShipmentCreated:
       type: object
       required:
-      - shipment_api_key
+      - tracking_url
       properties:
-        shipment_api_key:
+        tracking_url:
           type: string
+          format: uri
           nullable: true
           default: null
           description: >-
-            API key for the created shipment. Returned when this option is enabled
-            for the customer account and a key is available. The value defaults to
-            null. If the backup API returns a key, the same key is preserved when
-            the shipment is replayed on the primary API.
+            Authenticated tracking link for the created shipment. Returned when
+            enabled for the customer account and available. Uses the recipient's
+            language when available, falling back to the customer's language.
+            Defaults to null. A link returned by the backup API keeps the same
+            shipment key after replay on the primary API.
         ShipmentId:
           type: integer
           format: int32
